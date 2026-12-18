@@ -1,7 +1,7 @@
 # MCPSERVER-001 — holon-mcp server v0.1
 
 > Status: spec for implementation. Deliverables live in `holon/mcp_server/`.
-> 产品决策锚：principal 2026-10-06 21:14「现在启动 Holon holon-mcp v0.1」——MCP server 自 roadmap v0.2 拉前（architecture.md §6 里程碑表随本 spec 更新为注记）。
+> 决策：现在启动 holon-mcp v0.1，MCP server 自 roadmap v0.2 拉前（architecture.md §6 里程碑表随本 spec 更新为注记）。
 
 工作目录与隔离：主仓在 `<repo checkout>`，全部工作在 worktree
 `<scratch worktree>`（branch `feature/<name>`）内进行，绝不改动主仓工作区。

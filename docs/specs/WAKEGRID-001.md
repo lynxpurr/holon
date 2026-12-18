@@ -1,7 +1,7 @@
 # SPEC: WAKEGRID-001 — v0.2 slice B (MVP): station watcher + poll fallback
 
 > Status: IMPLEMENTED — merged 2026-10-10.
-> Milestone: v0.2 slice B, **一周完工令 critical path**（截止 10-16 EOD）
+> Milestone: v0.2 slice B
 > Design input: 两层时效模型 · 防线机制化
 
 ## 1. Goal

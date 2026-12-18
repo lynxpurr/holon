@@ -367,8 +367,8 @@ class BridgeMirror:
             # Observable, non-fatal: prefix-less files are excluded from the
             # rolling window (never silently dropped).
             # Count only, never the path list: this sweeps every 30s and the
-            # live bridge carries 1058 prefix-less files, so listing them would
-            # append ~220MB/day to mirror.log. The paths stay reachable via
+            # live bridge can carry many prefix-less files, so listing them would
+            # bloat mirror.log. The paths stay reachable via
             # SweepResult.no_date_prefix for callers that need to inspect them.
             self.emit(f"excluded-no-date-prefix {len(result.no_date_prefix)} file(s)")
 

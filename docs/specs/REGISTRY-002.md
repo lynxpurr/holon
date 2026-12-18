@@ -1,7 +1,6 @@
 # REGISTRY-002 — `Human` / `Team` cards (governance-as-code)
 
-> Status: adopted (v0.2). Origin: dispatcher spec DRAFT v1 (2026-10-10),
-> design input: 早期内部架构评审（未公开）.
+> Status: adopted (v0.2). Origin: dispatcher spec DRAFT v1 (2026-10-10).
 > Dogfood: the seed deck is a real four-seat org (four seats + principal) —
 > real data, not a demo.
 

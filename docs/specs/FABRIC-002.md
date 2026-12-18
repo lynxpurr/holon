@@ -1,7 +1,7 @@
 # FABRIC-002 — Fabric.init() repo isolation fix
 
 > Status: IMPLEMENTED (2026-10-10).
-> Source: issue #14 (exposed by the OTEL-001 smoke run). Micro-batch, single-function change.
+> Source: exposed by the OTEL-001 smoke run. Micro-batch, single-function change.
 
 ## 1. Goal
 

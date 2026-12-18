@@ -1,7 +1,6 @@
 # SPEC: MCPSERVER-002-P1 — holon-mcp credential boundary, phase 1 (seat-scoped tokens)
 
 > Status: v1 implemented (2026-10-10) · milestone: v0.2 增量批
-> · design input: 早期内部架构评审（未公开）
 > Phase line: **P1 = authN/authZ on the existing stateless shim. LLM/provider proxying + fleet
 > gateway migration = P2, explicitly out.**
 

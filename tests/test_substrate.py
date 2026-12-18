@@ -81,7 +81,7 @@ def test_init_nested_inside_outer_repo_stays_isolated(tmp_path) -> None:
 
     nested = outer / "deep" / "nested"
     nested.mkdir(parents=True)
-    # Precondition (issue #14 bug): from `nested`, upward git discovery
+    # Precondition: from `nested`, upward git discovery
     # succeeds and resolves to the OUTER repo's git dir — the old init()
     # would have skipped `git init` and hijacked events into `outer`.
     probe = subprocess.run(

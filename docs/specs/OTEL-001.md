@@ -8,8 +8,8 @@
 ## 1. Goal
 
 Turn substrate fabric events into OpenTelemetry spans and export them (OTLP), so the live fleet's
-call→post→poll lifecycles become one auditable trace per logical task — powering the scheduler-seat_c
-pilot metrics (Langfuse/Phoenix compatible via OTLP endpoint).
+call→post→poll lifecycles become one auditable trace per logical task — powering pilot
+metrics (Langfuse/Phoenix compatible via OTLP endpoint).
 
 ## 2. Scope (slice A)
 
