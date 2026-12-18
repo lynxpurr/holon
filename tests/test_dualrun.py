@@ -448,7 +448,7 @@ def test_cli_reconcile_strict_exits_nonzero_on_mismatch(tmp_path) -> None:
     assert "BRIDGE_ONLY" in r.output
 
 
-# -- §5 MIRROR-ROLL-001: --rolling-months N dynamic window ---------------------
+# -- §5: --rolling-months N dynamic window ---------------------
 
 
 def _roll_bridge(tmp_path: Path, *specs: tuple[str, str]) -> Path:
@@ -606,7 +606,7 @@ def test_cli_mirror_help_lists_rolling_months() -> None:
     assert "Mutually exclusive" in " ".join(plain.split())
 
 
-# -- MIRROR-ROLL-001 §5b: rolling window excludes prefix-less files (G2 5b) ----
+# -- §5b: rolling window excludes prefix-less files (G2 5b) ----
 
 
 def _no_prefix_bridge(tmp_path: Path) -> Path:
@@ -708,7 +708,7 @@ def test_rolling_months_13_spans_full_year_plus_one() -> None:
     assert len(months) == len(set(months)) == 13
 
 
-# -- MIRROR-ROLL-001 §5c: `_HHMx` time variant (historical L1 form) -------------
+# -- §5c: `_HHMx` time variant (historical L1 form) -------------
 
 
 def test_date_prefix_accepts_hhmx_variant(tmp_path) -> None:
@@ -884,7 +884,7 @@ def test_future_dated_file_reconcile_counting(tmp_path) -> None:
     assert future.mismatches[0].category == "delivery_gap"
 
 
-# -- STALE-DRIFT-001 option B: carry-over surface, waivers, per-change signal --
+# -- option B: carry-over surface, waivers, per-change signal --
 
 _DRIFT_ID = "to-seat_c/2026-10-10_0800_seat_a-task-1.md"
 
@@ -984,7 +984,7 @@ def test_mirror_stale_emits_once_per_change(tmp_path) -> None:
     assert state["stale_seen"] == {_DRIFT_ID: sha256_file(target)}
 
 
-# -- STALE-DRIFT-001 option A: revision re-anchor (opt-in, default off) ------
+# -- option A: revision re-anchor (opt-in, default off) ------
 
 
 def test_revision_reanchor_is_off_by_default(tmp_path) -> None:

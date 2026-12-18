@@ -17,7 +17,7 @@ nothing. A ``bridge_id`` whose sha *changed* (mid-write caught, tamper) is
 skipped as STALE with a warning — never silently re-mirrored (the mismatch
 surfaces in reconcile instead).
 
-STALE-DRIFT-001 option A (opt-in, ``revision_reanchor=True``): a changed sha is
+Option A (opt-in, ``revision_reanchor=True``): a changed sha is
 no longer refused forever — a **new** mirror event carrying ``revision`` and
 ``supersedes`` is appended, the latest anchor wins in the index, and the fabric
 converges to the bridge content. The superseded anchor is never mutated or
@@ -410,7 +410,7 @@ class BridgeMirror:
             reanchor_ids = {bf.bridge_id for bf in revise}
 
         # Phase 2 — idempotent ledger pass (dedup semantics unchanged).
-        # STALE-DRIFT-001 option B: a per-file signal once per content change,
+        # Option B: a per-file signal once per content change,
         # instead of only the recurring aggregate count (ids were unrecoverable
         # from the log). Rebuilt from this sweep, so repaired or out-of-window
         # files drop out and a later change re-emits.
@@ -428,7 +428,7 @@ class BridgeMirror:
                     self.max_revisions is not None and revision > self.max_revisions
                 )
                 if bf.bridge_id in reanchor_ids and not capped:
-                    # STALE-DRIFT-001 option A: converge instead of refusing
+                    # Option A: converge instead of refusing
                     # forever. Append-only: the superseded anchor stays in the
                     # ledger and the new event cites it (refs + supersedes).
                     event = Event(
