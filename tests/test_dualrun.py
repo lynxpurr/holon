@@ -606,7 +606,7 @@ def test_cli_mirror_help_lists_rolling_months() -> None:
     assert "Mutually exclusive" in " ".join(plain.split())
 
 
-# -- §5b: rolling window excludes prefix-less files (G2 5b) ----
+# -- §5b: rolling window excludes prefix-less files ----
 
 
 def _no_prefix_bridge(tmp_path: Path) -> Path:
@@ -619,7 +619,7 @@ def _no_prefix_bridge(tmp_path: Path) -> Path:
 
 
 def test_rolling_months_excludes_no_date_prefix_files(tmp_path) -> None:
-    """G2 5b — a file with no line-leading date prefix has no calendar month.
+    """A file with no line-leading date prefix has no calendar month.
 
     Rolling mode excludes it from the scan surface (never bucketed by mtime,
     which caused the 866-file archive backfill), but records it so the drop
@@ -698,7 +698,7 @@ def test_window_date_keeps_mtime_fallback_for_no_prefix(tmp_path) -> None:
 
 
 def test_rolling_months_13_spans_full_year_plus_one() -> None:
-    """seat_d G2 leftover: N=13 yields 13 distinct months, oldest-first."""
+    """N=13 yields 13 distinct months, oldest-first."""
     months = rolling_months(13, datetime(2027, 1, 15, tzinfo=UTC))
     assert months == [
         "2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06",

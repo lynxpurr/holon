@@ -1,6 +1,6 @@
 # MCPSERVER-001 — holon-mcp server v0.1
 
-> Status: spec for implementation (G2 gate input; seat_d design-review pending, scaffold proceeds async per 异步不阻塞). Deliverables live in `holon/mcp_server/`.
+> Status: spec for implementation. Deliverables live in `holon/mcp_server/`.
 > 产品决策锚：principal 2026-10-06 21:14「现在启动 Holon holon-mcp v0.1」——MCP server 自 roadmap v0.2 拉前（architecture.md §6 里程碑表随本 spec 更新为注记）。
 
 工作目录与隔离：主仓在 `<repo checkout>`，全部工作在 worktree
@@ -45,7 +45,7 @@ core/substrate 未定义的业务逻辑。
 
 - 仅 stdio（本地进程，seat_d 桌面客户端直连）。HTTP/SSE 网络暴露延后——需要 auth 设计，随 v0.2
 - 无 server 端鉴权（stdio 进程边界即信任边界，同机同用户）
-- 写面 v0.1 仅 post_receipt（task 下发/fabric append 涉及 ratification 流，属 G3 变更，不做）
+- 写面 v0.1 仅 post_receipt（task 下发/fabric append 涉及 ratification 流，不做）
 
 ## 硬约束
 
@@ -58,8 +58,8 @@ core/substrate 未定义的业务逻辑。
 小步提交；推 feature/<name> 开 PR 到 develop（draft 可）；PR 描述附 spec 要点与测试输出
 摘要。
 
-## 评审请求（seat_d 设计评审席）
+## 待定问题
 
-本 spec + architecture.md G1 freeze 一并送审（to-seat_d/ L1 桥）；重点请攻：tools 面裁剪是否守住
-六支柱意图（车钩归一化/claimed-ratified 不被 shim 蒸发）、post_receipt 是否需要先经 governance
-policy 校验（v0.2 候选）、stdio-only 裁剪对 fleet 其他席位是否够用。
+- tools 面裁剪是否守住六支柱意图（车钩归一化 / claimed-ratified 不被 shim 蒸发）
+- post_receipt 是否需要先经 governance policy 校验（v0.2 候选）
+- stdio-only 裁剪对 fleet 其他席位是否够用

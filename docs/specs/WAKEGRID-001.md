@@ -1,9 +1,6 @@
 # SPEC: WAKEGRID-001 — v0.2 slice B (MVP): station watcher + poll fallback
 
 > Status: IMPLEMENTED — merged 2026-10-10.
-> Ledger-sync 2026-11-29: header previously read "Gates: G1 → G2 pending" — stale at merge time;
-> no separate G2 verdict recorded in repo (merge into develop followed the batch pipeline:
-> independent verification → PR → batch merge).
 > Milestone: v0.2 slice B, **一周完工令 critical path**（截止 10-16 EOD）
 > Design input: 两层时效模型 · 防线机制化
 
@@ -20,7 +17,7 @@ fabric events for its seat fast (wake), while degrading safely to periodic polli
    - Loop: **poll** fabric for events addressed `to: <seat>` since last cursor → for each, print
      a wake line (`WAKE <event-id> <kind> <from>` to stdout, one per line, flush immediately).
 2. **Wake side-channel (one transport, MVP): file-watcher**
-   - Optional `--watch <dir>`: stdlib polling at 1s on a wake directory (G1 decision Q1: zero
+   - Optional `--watch <dir>`: stdlib polling at 1s on a wake directory (Q1: zero
      new dependencies). Convention: producers MAY drop `<event-id>.wake` sentinel files;
      station treats a sentinel only as a hint to poll **now** — never as the event itself
      (contents are never read).
@@ -49,7 +46,7 @@ fabric events for its seat fast (wake), while degrading safely to periodic polli
 - systemd unit generation (an ops runbook documents a manual unit)
 - Multi-seat single process (one station per seat, `--once` composes with cron if needed)
 
-## 4. Open questions (G1 to decide)
+## 4. Open questions
 
 - **Q1**: `watchdog` dependency vs stdlib polling for `--watch`. Recommendation: stdlib polling
   (zero new deps, 1s latency acceptable at our scale; swap later if P0 loops demand).
@@ -75,7 +72,6 @@ fabric events for its seat fast (wake), while degrading safely to periodic polli
 - [x] `docs/specs/WAKEGRID-001.md` merged; README wake-grid row updated — this file + README Status
 - [x] ops note — manual systemd unit example + log hygiene
 
-## 6. Gates & rollback
+## 6. Rollback
 
-- G1 review → fix → G2 (seat_d batch review, 10-11 evening) → merge.
 - Rollback: pure addition (new module + CLI subcommand + registry runtime dir); revert removes all.

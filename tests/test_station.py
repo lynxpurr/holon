@@ -314,7 +314,7 @@ def test_corrupt_esc_config_repr_is_bounded(tmp_path) -> None:
     assert len(msg) < 400
 
 
-# -- WAKEGRID-002 v2: governed escalation auto-post (K G1 C0/C1/C2/Q1-Q4) ------
+# -- WAKEGRID-002 v2: governed escalation auto-post ------
 
 
 def _esc_config(repo: Path, seat: str = "seat_d", chain: tuple[str, ...] = ("seat_a",),
@@ -745,7 +745,7 @@ def test_esc_multi_element_chain_warning_regression(tmp_path, capsys) -> None:
     assert esc_ev.payload["to"] == "seat_a"
 
 
-# -- review 2026-12-13: C2 ordering parses; posted escalations are idempotent --
+# -- C2 ordering parses; posted escalations are idempotent --
 
 
 def test_wg2_cap_orders_by_parsed_deadline_across_offsets(tmp_path) -> None:

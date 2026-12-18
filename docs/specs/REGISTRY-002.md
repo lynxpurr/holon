@@ -39,7 +39,7 @@ This is the machine version of "charter 固化" (prose → data).
 - Multi-team hierarchy (one flat team level is enough for the live org;
   `validate_deck` rejects team → team member refs).
 
-## 4. Resolved questions (G1)
+## 4. Resolved questions
 
 - **Q1 — member refs by card id vs seat address**: **card id** (stable),
   resolved against the loaded deck (agent `name` / human `id`). Seat-address
@@ -79,7 +79,7 @@ This is the machine version of "charter 固化" (prose → data).
 - [x] `docs/specs/REGISTRY-002.md` merged; README registry section mentions
       Human/Team
 
-## 7. Gates & rollback
+## 7. Rollback
 
-- G1 → fix → G2 (seat_d batch, 10-11 evening). Rollback: additive schema +
+- Rollback: additive schema +
   seeds; revert removes.
