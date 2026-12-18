@@ -51,7 +51,7 @@ _EPOCH = "0001-01-01T00:00:00+00:00"
 _INTERVAL_RE = re.compile(r"^([0-9]*\.?[0-9]+)\s*(ms|s|m|h)?$")
 _INTERVAL_UNITS = {"ms": 0.001, "s": 1.0, "m": 60.0, "h": 3600.0}
 
-# WAKEGRID-002 v2 governance (K G1 2026-10-24: C0-2 / C2 / Q4).
+# WAKEGRID-002 v2 governance (C0-2 / C2 / Q4).
 _ESCALATABLE_KINDS = ("task", "receipt")  # policy-layer anti-loop whitelist
 _MAX_AUTOPOSTS_PER_SWEEP = 3  # storm valve (implied 360/s at 30s interval)
 _ESCALATE_MODES = ("auto", "dry", "off")

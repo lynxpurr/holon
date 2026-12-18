@@ -1,6 +1,6 @@
 """Sentinel watcher — the wake side-channel cache (WAKEGRID-001 §2.2).
 
-Stdlib polling (G1 decision Q1: zero new dependencies; 1s latency is fine at
+Stdlib polling (Q1: zero new dependencies; 1s latency is fine at
 our scale — swap for inotify/`watchdog` later only if P0 loops demand it).
 
 Contract:

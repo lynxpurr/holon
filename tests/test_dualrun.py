@@ -448,7 +448,7 @@ def test_cli_reconcile_strict_exits_nonzero_on_mismatch(tmp_path) -> None:
     assert "BRIDGE_ONLY" in r.output
 
 
-# -- §5 MIRROR-ROLL-001: --rolling-months N dynamic window ---------------------
+# -- §5: --rolling-months N dynamic window ---------------------
 
 
 def _roll_bridge(tmp_path: Path, *specs: tuple[str, str]) -> Path:
@@ -606,7 +606,7 @@ def test_cli_mirror_help_lists_rolling_months() -> None:
     assert "Mutually exclusive" in " ".join(plain.split())
 
 
-# -- MIRROR-ROLL-001 §5b: rolling window excludes prefix-less files (G2 5b) ----
+# -- §5b: rolling window excludes prefix-less files ----
 
 
 def _no_prefix_bridge(tmp_path: Path) -> Path:
@@ -619,7 +619,7 @@ def _no_prefix_bridge(tmp_path: Path) -> Path:
 
 
 def test_rolling_months_excludes_no_date_prefix_files(tmp_path) -> None:
-    """G2 5b — a file with no line-leading date prefix has no calendar month.
+    """A file with no line-leading date prefix has no calendar month.
 
     Rolling mode excludes it from the scan surface (never bucketed by mtime,
     which caused the 866-file archive backfill), but records it so the drop
@@ -649,8 +649,8 @@ def test_rolling_months_excludes_no_date_prefix_files(tmp_path) -> None:
     ]
     # observable: the exclusion is logged, not silent
     assert any(ln.startswith("excluded-no-date-prefix 2") for ln in lines)
-    # the log line must stay a count: listing every path appends ~220MB/day to
-    # mirror.log (1058 prefix-less files x 2880 sweeps/day). The paths remain
+    # the log line must stay a count: listing every path would bloat
+    # mirror.log (prefix-less files x thousands of sweeps/day). The paths remain
     # reachable via result.no_date_prefix.
     excluded_lines = [ln for ln in lines if ln.startswith("excluded-no-date-prefix")]
     assert all("/" not in ln for ln in excluded_lines), excluded_lines
@@ -698,7 +698,7 @@ def test_window_date_keeps_mtime_fallback_for_no_prefix(tmp_path) -> None:
 
 
 def test_rolling_months_13_spans_full_year_plus_one() -> None:
-    """seat_d G2 leftover: N=13 yields 13 distinct months, oldest-first."""
+    """N=13 yields 13 distinct months, oldest-first."""
     months = rolling_months(13, datetime(2027, 1, 15, tzinfo=UTC))
     assert months == [
         "2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06",
@@ -708,7 +708,7 @@ def test_rolling_months_13_spans_full_year_plus_one() -> None:
     assert len(months) == len(set(months)) == 13
 
 
-# -- MIRROR-ROLL-001 §5c: `_HHMx` time variant (historical L1 form) -------------
+# -- §5c: `_HHMx` time variant (historical L1 form) -------------
 
 
 def test_date_prefix_accepts_hhmx_variant(tmp_path) -> None:
@@ -884,7 +884,7 @@ def test_future_dated_file_reconcile_counting(tmp_path) -> None:
     assert future.mismatches[0].category == "delivery_gap"
 
 
-# -- STALE-DRIFT-001 option B: carry-over surface, waivers, per-change signal --
+# -- option B: carry-over surface, waivers, per-change signal --
 
 _DRIFT_ID = "to-seat_c/2026-10-10_0800_seat_a-task-1.md"
 
@@ -984,7 +984,7 @@ def test_mirror_stale_emits_once_per_change(tmp_path) -> None:
     assert state["stale_seen"] == {_DRIFT_ID: sha256_file(target)}
 
 
-# -- STALE-DRIFT-001 option A: revision re-anchor (opt-in, default off) ------
+# -- option A: revision re-anchor (opt-in, default off) ------
 
 
 def test_revision_reanchor_is_off_by_default(tmp_path) -> None:

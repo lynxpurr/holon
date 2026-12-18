@@ -113,7 +113,7 @@ def _validate(ev: Event) -> None:
                 )
             revision = ev.payload.get("revision")
             if revision is not None:
-                # STALE-DRIFT-001 option A: a re-anchor numbers itself and must
+                # Option A: a re-anchor numbers itself and must
                 # cite the anchor it supersedes (append-only audit trail).
                 if not isinstance(revision, int) or isinstance(revision, bool) or revision < 2:
                     raise SubstrateError(

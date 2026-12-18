@@ -1,7 +1,7 @@
 # FABRIC-002 — Fabric.init() repo isolation fix
 
-> Status: IMPLEMENTED (2026-10-10) — spec reviewed as DRAFT v1 (2026-10-10, seat_a).
-> Source: issue #14 (exposed by the OTEL-001 smoke run). Micro-batch, single-function change.
+> Status: IMPLEMENTED (2026-10-10).
+> Source: exposed by the OTEL-001 smoke run. Micro-batch, single-function change.
 
 ## 1. Goal
 
@@ -31,6 +31,6 @@ outer repo (the OTEL-001 smoke finding).
 - [x] existing `repo_path/.git` (dir, idempotent re-init) and worktree-style `.git` file accepted
 - [x] regression: full existing test suite green (87 passed)
 
-## 4. Gates
+## 4. Rollback
 
-Micro-batch, G1/G2 ride-along. Rollback: single-function change + tests; revert trivial.
+Micro-batch. Rollback: single-function change + tests; revert trivial.

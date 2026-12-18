@@ -81,7 +81,7 @@ def test_init_nested_inside_outer_repo_stays_isolated(tmp_path) -> None:
 
     nested = outer / "deep" / "nested"
     nested.mkdir(parents=True)
-    # Precondition (issue #14 bug): from `nested`, upward git discovery
+    # Precondition: from `nested`, upward git discovery
     # succeeds and resolves to the OUTER repo's git dir — the old init()
     # would have skipped `git init` and hijacked events into `outer`.
     probe = subprocess.run(
@@ -387,7 +387,7 @@ def test_escalation_refusal_payload_rejected(payload: dict, refs: list) -> None:
         Event(actor="station/seat_d", kind="escalation-refusal", payload=payload, refs=refs)
 
 
-# -- STALE-DRIFT-001 option A: revision re-anchor payload --------------------
+# -- option A: revision re-anchor payload --------------------
 
 
 def test_bridge_mirror_revision_payload_accepted() -> None:

@@ -41,7 +41,7 @@ class Fabric:
     def init(self) -> None:
         """Ensure ``repo_path`` is its own git repository, isolated from parents.
 
-        FABRIC-002 (issue #14): if ``repo_path/.git`` does not exist we must NOT
+        FABRIC-002: if ``repo_path/.git`` does not exist we must NOT
         let git's upward discovery bind us to an enclosing repository — events
         would then be committed into the outer repo. So: init with cwd pinned
         to ``repo_path``, then assert the resolved ``--git-dir`` is a direct

@@ -1,10 +1,6 @@
 # SPEC: WAKEGRID-002 — station escalation auto-post (governed)
 
 > Status: IMPLEMENTED — merged 2026-10-27.
-> Ledger-sync 2026-11-29: "implemented pending review (v2, 2026-10-25)" was stale — G1
-> PASS-WITH-CONDITIONS fully absorbed in-PR, merged without re-review per the G1 ruling below.
->
-> Gates: G1 **PASS-WITH-CONDITIONS**（seat_b 代评 2026-10-24，canonical 件 to-seat_a/2026-10-24_0959）→ C0/C1/C2 + Q1-Q4 全部吸收进本 PR，按 G1 判定「落地即可派 PR，无需重开评审」。
 > Milestone: v0.2 尾批候选 / v0.3 候选
 > Design input: WAKEGRID-001（`escalated` 幂等列表 · 两层时效模型）· 边界锚（wake 接线迁 fabric = v0.3，L1 桥零改动）
 
@@ -64,7 +60,7 @@ preconfigured escalation chain. The escalation landing in the fabric is the corr
 8. C2: 5 overdue → exactly 3 posted, earliest deadlines first; next sweep drains the rest (§4.8).
    Plus: kind whitelist filters non-post kinds (C0-2) and chain first-element-only (Q3).
 
-## 5. G1 Q1-Q4 record (all adopted)
+## 5. Resolved questions (Q1-Q4)
 
 | # | Ruling |
 |---|--------|

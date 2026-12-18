@@ -1,4 +1,4 @@
-# REGISTRY-001 — `registry/` directory convention & loader (HOLON-011)
+# REGISTRY-001 — `registry/` directory convention & loader
 
 > Status: adopted (v0.1.1). Originates from deviation ① adjudication: the
 > registry loader was a shim-private convention; it is now a `holon-core`
