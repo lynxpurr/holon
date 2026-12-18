@@ -1,0 +1,9 @@
+{
+  "name": "seat_c",
+  "coupler": "api",
+  "host": "seat-host",
+  "capabilities": ["dispatch", "scheduling", "metering"],
+  "parent_holon": "fleet",
+  "holons": [],
+  "model": "provider-a/main"
+}

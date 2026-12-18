@@ -1,0 +1,8 @@
+{
+  "name": "seat_d",
+  "coupler": "mailbox",
+  "host": "seat-host",
+  "capabilities": ["seat_d-bridge", "code-execution"],
+  "parent_holon": "fleet",
+  "holons": []
+}

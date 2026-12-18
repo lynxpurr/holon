@@ -1,0 +1,9 @@
+{
+  "name": "seat_a",
+  "coupler": "api",
+  "host": "seat-host",
+  "capabilities": ["research", "workspace-maintenance", "fleet-readonly-diagnosis", "digest"],
+  "parent_holon": "fleet",
+  "holons": [],
+  "model": "provider-a/main"
+}

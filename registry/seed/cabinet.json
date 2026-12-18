@@ -1,0 +1,11 @@
+{
+  "type": "team",
+  "id": "cabinet",
+  "display_name": "Four-Seat Cabinet",
+  "members": ["seat_a", "seat_b", "seat_c", "seat_d"],
+  "voting": {
+    "quorum": "3/4",
+    "veto_window_hours": 48
+  },
+  "notes": "Governance team card: quorum 3/4 of the four seats; 48h veto window after a passing vote."
+}

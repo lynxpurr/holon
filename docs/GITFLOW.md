@@ -1,0 +1,28 @@
+# Holon branch discipline
+
+- `main` = release branch (tags only; PR required; squash/rebase merge, linear history)
+- `develop` = development integration branch
+- `feature/<name>` = all new work → PR into `develop`
+
+## Server-side protection
+
+This repository is public, so GitHub branch protection and rulesets are available and are
+the primary enforcement:
+
+- `main`: require a PR + 1 approval, `enforce_admins`, linear history, no force-push, no deletion.
+- `develop`: require a PR (admin bypass only for declared emergencies), no force-push.
+
+The convention below is defence in depth, not a substitute for server-side enforcement.
+
+## Append-only carve-out: event/fabric commits
+
+The squash/rebase-merge discipline above applies to **code and doc PRs only**. The git event
+fabric (the substrate's append-only event log — see `docs/architecture.md` pillar 1) is
+historically truthful by construction, so its commits are **never rebase- or squash-rewritten**:
+
+- **Event/fabric commits** (files under `events/`): merge or fast-forward only; no force-push,
+  no history rewrite, no deletion or modification of pushed event files. Pull with merge, not
+  rebase — the merge commit preserves the real topology (truthfulness over linear aesthetics).
+- **Code PRs may squash** as before; the carve-out protects only fabric history.
+
+Optional hardening: a CI check rejecting diffs that delete or modify existing event files.

@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Node (console tooling later)
+node_modules/
+
+# Editors / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# Env & secrets
+.env
+.env.*
+*.key
+
+# Holon runtime artefacts (local fabric scratch, never commit)
+.fabric/
+*.fabric.db
+
+# uv scratch env
+uv.lock
+
+# pytest tmp + agent scratch (never commit)
+.scratch/
+
+# quickstart fabric (docs/quickstart.md)
+fabric-repo/
