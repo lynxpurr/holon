@@ -387,7 +387,7 @@ def test_escalation_refusal_payload_rejected(payload: dict, refs: list) -> None:
         Event(actor="station/seat_d", kind="escalation-refusal", payload=payload, refs=refs)
 
 
-# -- STALE-DRIFT-001 option A: revision re-anchor payload --------------------
+# -- option A: revision re-anchor payload --------------------
 
 
 def test_bridge_mirror_revision_payload_accepted() -> None:

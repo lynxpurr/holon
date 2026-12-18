@@ -364,7 +364,7 @@ def dualrun_mirror(
         False,
         "--revision-reanchor",
         help=(
-            "STALE-DRIFT-001 option A (opt-in): re-anchor a bridge file whose "
+            "Option A (opt-in): re-anchor a bridge file whose "
             "content changed after anchoring, appending a revision event that "
             "cites the superseded anchor, instead of refusing forever. Default "
             "off — refusal stays the default."

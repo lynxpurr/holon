@@ -103,7 +103,7 @@ class Report:
     counts: dict = field(default_factory=dict)
     by_seat: dict = field(default_factory=dict)
     mismatches: list[Mismatch] = field(default_factory=list)
-    #: STALE-DRIFT-001 option B — post-anchor drift across ALL dates, so an
+    #: option B — post-anchor drift across ALL dates, so an
     #: unresolved content change stays on the surface after its own report date
     #: passes. ``clean`` stays window-scoped by design (see ``clean``).
     unresolved: list[dict] = field(default_factory=list)
@@ -140,7 +140,7 @@ class Report:
                 }
                 for m in self.mismatches
             ],
-            # additive carry-over surface (STALE-DRIFT-001 option B)
+            # additive carry-over surface (option B)
             "unresolved": self.unresolved,
             "waived": self.waived,
             "superseded": self.superseded,
@@ -307,7 +307,7 @@ class Reconciler:
     def _unresolved(
         self, bridge: dict[str, dict], events: dict[str, dict]
     ) -> tuple[list[dict], list[dict]]:
-        """Post-anchor drift across ALL dates (STALE-DRIFT-001 option B).
+        """Post-anchor drift across ALL dates (option B).
 
         Returns ``(unresolved, waived)``. A bridge file whose sha differs from
         the latest fabric anchor for the same path is unresolved drift: the
