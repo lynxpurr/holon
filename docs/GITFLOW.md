@@ -10,7 +10,14 @@ This repository is public, so GitHub branch protection and rulesets are availabl
 the primary enforcement:
 
 - `main`: require a PR + 1 approval, `enforce_admins`, linear history, no force-push, no deletion.
+  Required status checks `lint` and `test (3.12)` must pass, and the head branch must be up to
+  date with `main` before merging.
 - `develop`: require a PR (admin bypass only for declared emergencies), no force-push.
+  Required status checks `lint` and `test (3.12)` must pass.
+
+The two status contexts are the job names in `.github/workflows/ci.yml`. Renaming a job makes
+its context stop reporting, which blocks every PR until the protection rule is updated, so a
+rename must land together with a protection update.
 
 The convention below is defence in depth, not a substitute for server-side enforcement.
 
