@@ -1,6 +1,6 @@
 # SPEC: MCPSERVER-002-P1 — holon-mcp credential boundary, phase 1 (seat-scoped tokens)
 
-> Status: v1 implemented (2026-10-10, seat_a) · milestone: v0.2 增量批（一周完工令内）
+> Status: v1 implemented (2026-10-10) · milestone: v0.2 增量批
 > · design input: 早期内部架构评审（未公开）
 > Phase line: **P1 = authN/authZ on the existing stateless shim. LLM/provider proxying + fleet
 > gateway migration = P2, explicitly out.**
@@ -47,7 +47,7 @@ only in server config/env and never appears in tool responses or events.
 - **Q2: auth default when unset** → **disabled-with-loud-warning** (implemented; recommendation
   taken). Dogfood safety until fleet cutover; malformed config still hard-fails.
 
-## 5. Acceptance checklist (dispatcher-verified)
+## 5. Acceptance checklist
 
 - [x] pytest: with tokens configured — valid bearer resolves seat, wrong/missing bearer rejected
       (`tests/test_mcp_server_auth.py::test_valid_bearer_resolves_seat_and_wrong_missing_rejected`)
@@ -61,9 +61,9 @@ only in server config/env and never appears in tool responses or events.
       (streamable-http run, see PR body)
 - [x] `docs/specs/MCPSERVER-002-P1.md` merged; README updated with P1/P2 split
 
-## 6. Gates & rollback
+## 6. Rollback
 
-- G1 → fix → G2 (seat_d batch 10-11). Rollback: middleware + config section; revert removes.
+- Rollback: middleware + config section; revert removes.
 
 ## 7. Implementation notes (as landed)
 

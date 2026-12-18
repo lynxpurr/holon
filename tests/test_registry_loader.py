@@ -1,4 +1,4 @@
-"""HOLON-011 tests — core registry loader (load_cards) migrated from the shim."""
+"""Tests — core registry loader (load_cards) migrated from the shim."""
 from __future__ import annotations
 
 import json

@@ -1,6 +1,6 @@
 # OTEL-001 — v0.2 slice A: event→span telemetry export
 
-> Status: IMPLEMENTED (2026-10-10) — spec reviewed as DRAFT v1 (2026-10-09, seat_a); Q1–Q3 resolved below.
+> Status: IMPLEMENTED (2026-10-10); Q1–Q3 resolved below.
 > Milestone: v0.2 first slice (architecture.md §6: OTel export; MCP server landed earlier).
 > Dogfood mandate (architecture.md §"first workload"): serves absorbing dispatcher pilot metrics into
 > substrate+telemetry — not green-field.
@@ -31,7 +31,7 @@ pilot metrics (Langfuse/Phoenix compatible via OTLP endpoint).
 4. **Toggles**: `HOLON_OTEL_ENABLED` (default **off**), `HOLON_OTEL_ENDPOINT`; `HOLON_REPO` for the
    fabric path (same convention as holon-mcp). Disabled ⇒ zero telemetry code paths execute;
    `--dry-run` (read-only counts) stays available. Import-time side-effect free (lazy env reads).
-5. **Span schema table** in §5 below — single source for G1/G2 review.
+5. **Span schema table** in §5 below — single source for review.
 
 ## 3. Non-goals
 
@@ -85,8 +85,7 @@ root). Resource: `service.name=holon`; scope: `holon.telemetry`.
       `test_offline_endpoint_buffers_and_retries_next_run`
 - [x] `docs/specs/OTEL-001.md` merged with §5 table (this file); README telemetry row updated
 
-## 7. Gates & rollback
+## 7. Rollback
 
-- G1 review conditions → fix → G2 (seat_d) as usual cycle; batch ≤ 1 pipeline run.
 - Rollback: pure addition (new module + CLI subcommand); revert = remove both. No fabric/schema
   changes.

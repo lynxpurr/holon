@@ -55,7 +55,7 @@ post event (same id, same payload hash), and every mirrored pair is verified
 - **Mid-write guard:** files modified within `--settle` seconds (default 2) are deferred to the
   next sweep ("pending"), not mirrored half-written.
 
-## 5. Acceptance checklist (dispatcher-verified)
+## 5. Acceptance checklist
 
 - [x] pytest: bridge fixture dir → mirror → fabric has one event per file, payload ref hash
       matches, `cause` carries bridge id; re-run mirrors zero
@@ -70,6 +70,6 @@ post event (same id, same payload hash), and every mirrored pair is verified
       copy; reconcile report generated (dogfood class `to-seat_c/2026-*`)
 - [x] `docs/specs/DUALLANE-001.md` merged; README dualrun row (this file + README Status)
 
-## 6. Gates & rollback
+## 6. Rollback
 
-- G1 → fix → G2 (seat_d batch). Rollback: additive module + CLI; remove = revert.
+- Rollback: additive module + CLI; remove = revert.

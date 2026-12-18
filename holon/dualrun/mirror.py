@@ -197,7 +197,7 @@ def scan_bridge(
     mtime for prefix-less files (a report date is still wanted); the rolling
     mirror window is strict — a file with no line-leading date prefix has no
     calendar month to judge, so it is excluded rather than bucketed by mtime
-    (which caused the 866-file archive backfill — see G2 review 5b). Do NOT
+    (which caused the archive backfill). Do NOT
     "fix" the two back into agreement: the semantics differ on purpose.
     """
     root = Path(bridge_root)
@@ -365,7 +365,7 @@ class BridgeMirror:
         result = SweepResult(pending=pending, no_date_prefix=no_date_prefix)
         if result.no_date_prefix:
             # Observable, non-fatal: prefix-less files are excluded from the
-            # rolling window (never silently dropped — G2 review 5b).
+            # rolling window (never silently dropped).
             # Count only, never the path list: this sweeps every 30s and the
             # live bridge carries 1058 prefix-less files, so listing them would
             # append ~220MB/day to mirror.log. The paths stay reachable via

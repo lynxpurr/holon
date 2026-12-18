@@ -252,7 +252,7 @@ def test_inbox_poll_recipient_directory_semantics(env):
 
 
 def test_inbox_poll_skips_bad_files_without_silence(env):
-    # HOLON-011 observation ②: one non-conforming .md must not sink the mailbox
+    # observation ②: one non-conforming .md must not sink the mailbox
     inbox = env.bridge / "to-seat_d"
     inbox.mkdir(parents=True)
     good = inbox / "2026-10-06_1000_seat_a-x.md"
