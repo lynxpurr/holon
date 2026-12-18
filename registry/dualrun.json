@@ -1,0 +1,6 @@
+{
+  "name": "dualrun",
+  "coupler": "file",
+  "capabilities": ["bridge-mirror", "reconcile"],
+  "holons": []
+}

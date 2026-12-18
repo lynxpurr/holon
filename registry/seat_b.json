@@ -1,0 +1,9 @@
+{
+  "name": "seat_b",
+  "coupler": "api",
+  "host": "seat-host",
+  "capabilities": ["devops", "provider-a-operations", "cross-node-sync"],
+  "parent_holon": "fleet",
+  "holons": [],
+  "model": "provider-b/agent"
+}

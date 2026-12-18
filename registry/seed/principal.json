@@ -1,0 +1,7 @@
+{
+  "type": "human",
+  "id": "principal",
+  "display_name": "principal",
+  "authority_tier": "L0",
+  "notes": "Principal (owner). Authority apex of the tier ladder (L0 > L1 > L2)."
+}
