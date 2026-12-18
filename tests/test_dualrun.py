@@ -649,8 +649,8 @@ def test_rolling_months_excludes_no_date_prefix_files(tmp_path) -> None:
     ]
     # observable: the exclusion is logged, not silent
     assert any(ln.startswith("excluded-no-date-prefix 2") for ln in lines)
-    # the log line must stay a count: listing every path appends ~220MB/day to
-    # mirror.log (1058 prefix-less files x 2880 sweeps/day). The paths remain
+    # the log line must stay a count: listing every path would bloat
+    # mirror.log (prefix-less files x thousands of sweeps/day). The paths remain
     # reachable via result.no_date_prefix.
     excluded_lines = [ln for ln in lines if ln.startswith("excluded-no-date-prefix")]
     assert all("/" not in ln for ln in excluded_lines), excluded_lines
