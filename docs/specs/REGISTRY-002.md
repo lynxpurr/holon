@@ -1,8 +1,6 @@
 # REGISTRY-002 — `Human` / `Team` cards (governance-as-code)
 
 > Status: adopted (v0.2). Origin: design draft v1 (2026-10-10).
-> Dogfood: the seed deck is a real four-seat org (four seats + principal) —
-> real data, not a demo.
 
 ## 1. Goal
 
