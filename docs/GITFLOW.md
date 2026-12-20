@@ -6,8 +6,8 @@
 
 ## Server-side protection
 
-This repository is public, so GitHub branch protection and rulesets are available and are
-the primary enforcement:
+This repository is public, so GitHub branch protection is available and is the primary
+enforcement (rulesets are also available, but none are configured):
 
 - `main`: require a PR + 1 approval, `enforce_admins`, linear history, no force-push, no deletion.
   Required status checks `lint` and `test (3.12)` must pass, and the head branch must be up to

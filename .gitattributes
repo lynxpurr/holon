@@ -1,0 +1,4 @@
+# 仓库内文本一律以 LF 存入索引并以 LF 检出，消除 Windows 上的 CRLF diff 噪声。
+* text=auto eol=lf
+
+# 二进制文件由 text=auto 自动识别；如需强制，按扩展名追加 `binary`。

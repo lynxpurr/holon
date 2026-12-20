@@ -1,7 +1,7 @@
 # SPEC: DUALLANE-001 — dual-run accounting harness (L1 bridge ↔ fabric diff)
 
 > Status: IMPLEMENTED — merged 2026-10-10.
-> Milestone: dogfood 前置件 · design input: docs/architecture.md §6（吸收现役 fleet，零中断）
+> Milestone: 验证前置件 · design input: docs/architecture.md §6（吸收现役 fleet，零中断）
 > Purpose: 证明 fabric 与 L1 桥可以双轨跑同一段真实协调流量且**零差异**，给切换判定提供机械证据。
 
 ## 1. Goal
