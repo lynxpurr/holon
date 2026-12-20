@@ -6,6 +6,24 @@ All notable changes to this project are documented here. Format follows
 
 ## [Unreleased]
 
+### Added
+
+- Repository governance is now enforced server-side: branch protection on `main`
+  (PR + 1 approval, `enforce_admins`, linear history, no force-push, no deletion) and on
+  `develop` (PR required, no force-push), both requiring the `lint` and `test (3.12)`
+  status checks.
+- Secret scanning and push protection, private vulnerability reporting, and Dependabot
+  vulnerability alerts are enabled (Dependabot security updates are not).
+- `.gitattributes` pins text files to LF in the index and in the working tree, so Windows
+  checkouts no longer produce CRLF diff noise.
+
+### Changed
+
+- `docs/GITFLOW.md` now describes server-side protection as it is actually configured
+  (branch protection only; no rulesets are configured).
+- Two spec metadata lines that pointed at internal artifacts
+  (`docs/specs/REGISTRY-002.md`, `docs/specs/DUALLANE-001.md`) are now generic.
+
 ## [0.1.0] - 2026-12-16
 
 ### Breaking
