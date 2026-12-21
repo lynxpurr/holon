@@ -23,6 +23,8 @@ All notable changes to this project are documented here. Format follows
   (branch protection only; no rulesets are configured).
 - Two spec metadata lines that pointed at internal artifacts
   (`docs/specs/REGISTRY-002.md`, `docs/specs/DUALLANE-001.md`) are now generic.
+- `docs/specs/REGISTRY-002.md` no longer states that the shipped seed deck is real
+  deployment data; the `registry/` cards in the repository are sanitized examples.
 
 ## [0.1.0] - 2026-12-16
 
