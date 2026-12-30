@@ -149,9 +149,18 @@ def test_init_accepts_existing_worktree_git_file(tmp_path) -> None:
 def test_append_read_since_roundtrip(tmp_path) -> None:
     fab = Fabric(tmp_path / "repo")
     fab.init()
-    e1 = _event()
-    e2 = _event(kind="claim", refs=[e1.id])
-    e3 = _event(kind="receipt", payload={"evidence": ["done"]}, refs=[e2.id])
+    # Fixed, strictly increasing ts. `now_iso()` can return the same value for
+    # consecutive events on a low-resolution clock (e.g. Windows + CPython 3.12),
+    # and `read_since(ts)` is strictly-greater — see
+    # `test_read_since_ts_with_identical_timestamps` for the equal-ts contract.
+    e1 = _event(ts="2026-10-06T10:00:00.000000+00:00")
+    e2 = _event(kind="claim", refs=[e1.id], ts="2026-10-06T10:00:00.000001+00:00")
+    e3 = _event(
+        kind="receipt",
+        payload={"evidence": ["done"]},
+        refs=[e2.id],
+        ts="2026-10-06T10:00:00.000002+00:00",
+    )
     for ev in (e1, e2, e3):
         fab.append(ev)
 
@@ -165,6 +174,23 @@ def test_append_read_since_roundtrip(tmp_path) -> None:
     # commit message convention
     log = Fabric(tmp_path / "repo")._git("log", "--format=%s")
     assert f"event: receipt {e3.id[:8]}" in log.splitlines()[0]
+    fab.verify()
+
+
+def test_read_since_ts_with_identical_timestamps(tmp_path) -> None:
+    """Equal ts is legal: `verify()` only requires monotonic, not strictly
+    increasing. `read_since(ts)` is strictly-greater, so it returns nothing for
+    events sharing that ts, while `read_since(id)` still walks the chain."""
+    fab = Fabric(tmp_path / "repo")
+    fab.init()
+    same = "2026-10-06T10:00:00.000000+00:00"
+    e1 = _event(ts=same)
+    e2 = _event(kind="claim", refs=[e1.id], ts=same)
+    fab.append(e1)
+    fab.append(e2)
+
+    assert fab.read_since(e1.ts) == []
+    assert [ev.id for ev in fab.read_since(e1.id)] == [e2.id]
     fab.verify()
 
 
