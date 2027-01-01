@@ -7,8 +7,10 @@
 ## Server-side protection
 
 This repository is public, so GitHub branch protection is available and is the primary
-enforcement (rulesets are also available, but none are configured):
+enforcement for branches. One ruleset is configured, and it covers tags only:
 
+- tags `v*`: update (moving a tag) and deletion are blocked for everyone, admins included;
+  creation stays allowed, so a published release tag is write-once.
 - `main`: require a PR + 1 approval, `enforce_admins`, linear history, no force-push, no deletion.
   Required status checks `lint` and `test (3.12)` must pass, and the head branch must be up to
   date with `main` before merging.
