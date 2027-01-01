@@ -16,15 +16,27 @@ All notable changes to this project are documented here. Format follows
   vulnerability alerts are enabled (Dependabot security updates are not).
 - `.gitattributes` pins text files to LF in the index and in the working tree, so Windows
   checkouts no longer produce CRLF diff noise.
+- Release tags are protected by a tag ruleset: `refs/tags/v*` cannot be updated (moved) or
+  deleted, by anyone including admins. Creating a new `v*` tag stays allowed, so a release
+  can still be cut; a published tag is write-once.
 
 ### Changed
 
 - `docs/GITFLOW.md` now describes server-side protection as it is actually configured
-  (branch protection only; no rulesets are configured).
+  (branch protection on `main` / `develop`, plus one tag ruleset for `refs/tags/v*`).
 - Two spec metadata lines that pointed at internal artifacts
   (`docs/specs/REGISTRY-002.md`, `docs/specs/DUALLANE-001.md`) are now generic.
 - `docs/specs/REGISTRY-002.md` no longer states that the shipped seed deck is real
   deployment data; the `registry/` cards in the repository are sanitized examples.
+
+### Fixed
+
+- `tests/test_substrate.py::test_append_read_since_roundtrip` no longer depends on the host
+  clock resolution. On Windows + CPython 3.12 `now_iso()` can return the same timestamp for
+  consecutive events, and `read_since(ts)` is strictly-greater, so the round-trip dropped
+  events; the test now injects fixed increasing timestamps, and
+  `test_read_since_ts_with_identical_timestamps` locks the equal-ts contract. The 0.1.0
+  suite therefore failed one test on Windows + 3.12 (CI runs ubuntu and was unaffected).
 
 ## [0.1.0] - 2026-12-16
 
